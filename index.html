@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thales & Agnes</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="page">
+        <div class="card">
+
+            <div class="card-header">
+                <div class="avatar-row">
+                    <div class="avatar-wrap">
+                        <div class="avatar">T</div>
+                        <span class="avatar-name">Thales</span>
+                    </div>
+                    <div class="heart-icon">&#10084;&#65039;</div>
+                    <div class="avatar-wrap">
+                        <div class="avatar">A</div>
+                        <span class="avatar-name">Agnes</span>
+                    </div>
+                </div>
+                <h1 class="titulo">Thales &amp; Agnes</h1>
+                <p class="subtitulo">cada clique é um amor a mais &#128140;</p>
+            </div>
+
+            <div class="btn-area">
+                <button id="btn1">
+                    <span class="btn-icon">&#128150;</span>
+                    <span class="btn-text">Enviar Amor</span>
+                </button>
+                <div class="stats-row">
+                    <p class="contador" id="contador">0 mensagens enviadas</p>
+                </div>
+            </div>
+
+            <div class="feed-wrapper">
+                <div class="feed-header" id="feedHeader" style="display:none">
+                    <span class="feed-label">Mensagens &#128140;</span>
+                    <button class="btn-limpar" id="btnLimpar">&#128465; Limpar tudo</button>
+                </div>
+                <div id="RespostaDiv"></div>
+                <p class="feed-vazio" id="feedVazio">Clique no botão para começar &#128521;</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* Particulas no canvas */
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        const symbols = ["\u2764", "\u2661", "\u2726", "\u273F", "\u2022"];
+        for (let i = 0; i < 55; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 14 + 6,
+                speed: Math.random() * 0.6 + 0.2,
+                opacity: Math.random() * 0.35 + 0.05,
+                symbol: symbols[Math.floor(Math.random() * symbols.length)],
+                drift: (Math.random() - 0.5) * 0.4,
+            });
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const p of particles) {
+                ctx.globalAlpha = p.opacity;
+                ctx.fillStyle = "#ff6b9d";
+                ctx.font = p.size + "px serif";
+                ctx.fillText(p.symbol, p.x, p.y);
+                p.y -= p.speed;
+                p.x += p.drift;
+                if (p.y < -20) {
+                    p.y = canvas.height + 20;
+                    p.x = Math.random() * canvas.width;
+                }
+            }
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+
+        /* Logica do botao */
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById("btn1");
+            const respostaDiv = document.getElementById("RespostaDiv");
+            const contador = document.getElementById("contador");
+            const btnLimpar = document.getElementById("btnLimpar");
+            const feedHeader = document.getElementById("feedHeader");
+            const feedVazio = document.getElementById("feedVazio");
+
+            const mensagens = [
+                { emoji: "\u2764\uFE0F", texto: "Voce e a melhor parte dos meus dias!" },
+                { emoji: "\uD83D\uDC95", texto: "Seu sorriso alegra meu coracao!" },
+                { emoji: "\uD83D\uDC96", texto: "Amar voce e facil!" },
+                { emoji: "\uD83E\uDD70", texto: "Voce faz meu coracao sorrir!" },
+                { emoji: "\uD83C\uDF39", texto: "Voce e minha inspiracao diaria!" },
+                { emoji: "\u2728", texto: "Tudo fica melhor quando voce esta por perto!" },
+                { emoji: "\uD83D\uDC9E", texto: "Meu coracao escolheu voce!" },
+                { emoji: "\uD83D\uDE0D", texto: "Voce e linda por dentro e por fora!" },
+                { emoji: "\uD83C\uDF38", texto: "Seu carinho aquece minha alma!" },
+                { emoji: "\uD83D\uDC97", texto: "Com voce tudo faz sentido!" },
+                { emoji: "\uD83C\uDF37", texto: "Voce e meu pensamento favorito!" },
+                { emoji: "\uD83D\uDC98", texto: "Meu amor por voce cresce a cada dia!" },
+                { emoji: "\uD83C\uDF3A", texto: "Voce torna minha vida especial!" },
+                { emoji: "\uD83E\uDEF6", texto: "Seu abraco e meu refugio!" },
+                { emoji: "\uD83C\uDF19", texto: "Ate a lua tem inveja do seu brilho!" },
+                { emoji: "\u2B50", texto: "Voce e minha estrela guia!" },
+                { emoji: "\uD83D\uDC93", texto: "Meu coracao bate mais forte por voce!" },
+                { emoji: "\u2600\uFE0F", texto: "Voce ilumina meus dias!" },
+                { emoji: "\uD83C\uDF80", texto: "Voce e um presente na minha vida!" },
+                { emoji: "\uD83D\uDC9D", texto: "Minha felicidade tem seu nome!" },
+                { emoji: "\uD83E\uDD8B", texto: "Voce deixa tudo mais bonito!" },
+                { emoji: "\uD83C\uDF08", texto: "Voce colore minha vida!" },
+                { emoji: "\uD83C\uDFB5", texto: "Sua voz e minha melodia favorita!" },
+                { emoji: "\uD83C\uDF40", texto: "Ter voce e minha maior sorte!" },
+                { emoji: "\uD83D\uDCAB", texto: "Voce faz tudo parecer magico!" },
+                { emoji: "\uD83E\uDD0D", texto: "Meu coracao encontrou seu lar!" },
+                { emoji: "\uD83C\uDF3B", texto: "Voce e minha flor favorita!" },
+                { emoji: "\uD83C\uDF86", texto: "Voce ilumina minhas noites!" },
+                { emoji: "\uD83E\uDD79", texto: "Voce e tudo que eu sempre sonhei!" },
+                { emoji: "\uD83D\uDC8D", texto: "Quero viver muitos capitulos ao seu lado!" },
+                { emoji: "\u2764\uFE0F", texto: "Voce e meu porto seguro!" },
+                { emoji: "\uD83D\uDC95", texto: "Seu amor me fortalece!" },
+                { emoji: "\uD83D\uDC96", texto: "Voce faz meu mundo girar!" },
+                { emoji: "\uD83E\uDD70", texto: "Seu sorriso vale meu dia inteiro!" },
+                { emoji: "\uD83C\uDF39", texto: "Voce e unica para mim!" },
+                { emoji: "\u2728", texto: "Minha vida ficou melhor desde que te conheci!" },
+                { emoji: "\uD83D\uDC9E", texto: "Voce e meu sonho realizado!" },
+                { emoji: "\uD83D\uDE0D", texto: "Nao me canso de admirar voce!" },
+                { emoji: "\uD83C\uDF38", texto: "Voce e delicada como uma flor!" },
+                { emoji: "\uD83D\uDC97", texto: "Eu escolheria voce mil vezes!" },
+                { emoji: "\uD83C\uDF37", texto: "Seu amor e meu combustivel!" },
+                { emoji: "\uD83D\uDC98", texto: "Voce e minha pessoa favorita!" },
+                { emoji: "\uD83C\uDF3A", texto: "Meu coracao sorri quando pensa em voce!" },
+                { emoji: "\uD83E\uDEF6", texto: "Voce me faz querer ser melhor!" },
+                { emoji: "\uD83C\uDF19", texto: "Voce e a dona dos meus pensamentos!" },
+                { emoji: "\u2B50", texto: "Voce brilha mais que qualquer estrela!" },
+                { emoji: "\uD83D\uDC93", texto: "Voce e a razao de muitos dos meus sorrisos!" },
+                { emoji: "\u2600\uFE0F", texto: "Seu amor aquece meu coracao!" },
+                { emoji: "\uD83C\uDF80", texto: "Voce e especial demais!" },
+                { emoji: "\uD83D\uDC9D", texto: "Obrigado por existir!" },
+                { emoji: "\uD83E\uDD8B", texto: "Voce faz meu coracao voar!" },
+                { emoji: "\uD83C\uDF08", texto: "Voce e meu arco-iris depois da chuva!" },
+                { emoji: "\uD83C\uDFB5", texto: "Sua presenca e musica para mim!" },
+                { emoji: "\uD83C\uDF40", texto: "Sou sortudo por ter voce!" },
+                { emoji: "\uD83D\uDCAB", texto: "Voce e minha magia favorita!" },
+                { emoji: "\uD83E\uDD0D", texto: "Seu amor e meu abrigo!" },
+                { emoji: "\uD83C\uDF3B", texto: "Voce ilumina ate os dias dificeis!" },
+                { emoji: "\uD83C\uDF86", texto: "Voce e espetacular!" },
+                { emoji: "\uD83E\uDD79", texto: "Voce e mais do que eu poderia desejar!" },
+                { emoji: "\uD83D\uDC8D", texto: "Meu futuro parece lindo com voce!" },
+                { emoji: "\u2764\uFE0F", texto: "Voce faz meu coracao acelerar!" },
+                { emoji: "\uD83D\uDC95", texto: "Cada conversa com voce e especial!" },
+                { emoji: "\uD83D\uDC96", texto: "Voce e meu lugar feliz!" },
+                { emoji: "\uD83E\uDD70", texto: "Seu jeito me encanta!" },
+                { emoji: "\uD83C\uDF39", texto: "Voce e minha maior inspiracao!" },
+                { emoji: "\u2728", texto: "Voce transforma momentos simples em especiais!" },
+                { emoji: "\uD83D\uDC9E", texto: "Amo tudo em voce!" },
+                { emoji: "\uD83D\uDE0D", texto: "Voce e maravilhosa!" },
+                { emoji: "\uD83C\uDF38", texto: "Voce deixa minha vida mais leve!" },
+                { emoji: "\uD83D\uDC97", texto: "Meu coracao pertence a voce!" },
+                { emoji: "\uD83C\uDF37", texto: "Te amar e minha parte favorita!" },
+                { emoji: "\uD83D\uDC98", texto: "Voce faz meu mundo florescer!" },
+                { emoji: "\uD83C\uDF3A", texto: "Seu carinho vale ouro!" },
+                { emoji: "\uD83E\uDEF6", texto: "Voce e meu sonho favorito!" },
+                { emoji: "\uD83C\uDF19", texto: "Voce e meu ultimo pensamento antes de dormir!" },
+                { emoji: "\u2B50", texto: "Voce e brilhante!" },
+                { emoji: "\uD83D\uDC93", texto: "Meu amor por voce e infinito!" },
+                { emoji: "\u2600\uFE0F", texto: "Voce e meu raio de sol!" },
+                { emoji: "\uD83C\uDF80", texto: "Voce e um tesouro!" },
+                { emoji: "\uD83D\uDC9D", texto: "Sou grato por cada momento com voce!" },
+                { emoji: "\uD83E\uDD8B", texto: "Voce me faz acreditar em coisas lindas!" },
+                { emoji: "\uD83C\uDF08", texto: "Voce traz cor para meus dias!" },
+                { emoji: "\uD83C\uDFB5", texto: "Voce e a trilha sonora da minha felicidade!" },
+                { emoji: "\uD83C\uDF40", texto: "Minha sorte comecou quando te encontrei!" },
+                { emoji: "\uD83D\uDCAB", texto: "Voce e simplesmente incrivel!" },
+                { emoji: "\uD83E\uDD0D", texto: "Meu coracao sempre encontra voce!" },
+                { emoji: "\uD83C\uDF3B", texto: "Voce e minha alegria diaria!" },
+                { emoji: "\uD83C\uDF86", texto: "Voce faz meu coracao celebrar!" },
+                { emoji: "\uD83E\uDD79", texto: "Voce e meu maior presente!" },
+                { emoji: "\uD83D\uDC8D", texto: "Quero estar ao seu lado sempre!" },
+                { emoji: "\u2764\uFE0F", texto: "Voce e a razao do meu sorriso!" },
+                { emoji: "\uD83D\uDC95", texto: "Eu amo cada detalhe seu!" },
+                { emoji: "\uD83D\uDC96", texto: "Voce e minha felicidade!" },
+                { emoji: "\uD83E\uDD70", texto: "Meu coracao e completamente seu!" },
+                { emoji: "\uD83C\uDF39", texto: "Voce e meu amor favorito!" },
+                { emoji: "\u2728", texto: "Voce faz meus dias brilharem!" },
+                { emoji: "\uD83D\uDC9E", texto: "Com voce sou mais feliz!" },
+                { emoji: "\uD83D\uDE0D", texto: "Voce e perfeita para mim!" },
+                { emoji: "\uD83C\uDF38", texto: "Seu amor torna tudo melhor!" },
+                { emoji: "\uD83D\uDC97", texto: "Voce e meu para sempre!" },
+                { emoji: "\uD83C\uDF37", texto: "Amo estar ao seu lado!" },
+                { emoji: "\uD83D\uDC98", texto: "Voce e meu amor mais bonito!" },
+                { emoji: "\uD83C\uDF3A", texto: "Minha vida ganhou sentido quando te encontrei!" },
+                { emoji: "\uD83E\uDEF6", texto: "Voce faz meu coracao se sentir em casa!" },
+                { emoji: "\uD83C\uDF19", texto: "Seu brilho ilumina minha vida!" },
+                { emoji: "\u2B50", texto: "Voce e a melhor parte de mim!" },
+                { emoji: "\uD83D\uDC93", texto: "Voce faz meu coracao dancar!" },
+                { emoji: "\u2600\uFE0F", texto: "Voce faz meu coracao aquecer!" },
+                { emoji: "\uD83C\uDF80", texto: "Voce e meu presente mais precioso!" },
+                { emoji: "\uD83D\uDC9D", texto: "Sua felicidade e importante para mim!" },
+                { emoji: "\uD83E\uDD8B", texto: "Voce faz tudo parecer mais leve!" },
+                { emoji: "\uD83C\uDF08", texto: "Voce e a cor mais bonita da minha vida!" },
+                { emoji: "\uD83C\uDFB5", texto: "Sua risada e minha musica favorita!" },
+                { emoji: "\uD83C\uDF40", texto: "Ter voce e um privilegio!" },
+                { emoji: "\uD83D\uDCAB", texto: "Voce e meu milagre favorito!" },
+                { emoji: "\uD83E\uDD0D", texto: "Meu coracao encontrou paz em voce!" },
+                { emoji: "\uD83C\uDF3B", texto: "Voce e meu sol nos dias nublados!" },
+                { emoji: "\uD83C\uDF86", texto: "Voce espalha alegria por onde passa!" },
+                { emoji: "\uD83E\uDD79", texto: "Voce e meu maior orgulho!" },
+                { emoji: "\uD83D\uDC8D", texto: "Voce e meu futuro favorito!" },
+                { emoji: "\u2764\uFE0F", texto: "Voce e a melhor escolha da minha vida!" },
+                { emoji: "\uD83D\uDC95", texto: "Voce e meu motivo para acreditar no amor!" },
+                { emoji: "\uD83D\uDC96", texto: "Meu amor por voce nao tem fim!" },
+                { emoji: "\uD83E\uDD70", texto: "Voce me faz muito feliz!" },
+                { emoji: "\uD83C\uDF39", texto: "Seu amor e meu jardim!" },
+                { emoji: "\u2728", texto: "Voce e a melhor surpresa da minha vida!" },
+                { emoji: "\uD83D\uDC9E", texto: "Voce e perfeita do seu jeito!" },
+                { emoji: "\uD83D\uDE0D", texto: "Voce e encantadora!" },
+                { emoji: "\uD83C\uDF38", texto: "Seu amor perfuma minha vida!" },
+                { emoji: "\uD83D\uDC97", texto: "Voce e meu conto de fadas real!" },
+                { emoji: "\uD83C\uDF37", texto: "Voce e minha pessoa favorita no mundo!" },
+                { emoji: "\uD83D\uDC98", texto: "Te amar e maravilhoso!" },
+                { emoji: "\uD83C\uDF3A", texto: "Seu amor me completa!" },
+                { emoji: "\uD83E\uDEF6", texto: "Voce e meu aconchego favorito!" },
+                { emoji: "\uD83C\uDF19", texto: "Voce torna minhas noites melhores!" },
+                { emoji: "\u2B50", texto: "Voce nasceu para brilhar!" },
+                { emoji: "\uD83D\uDC93", texto: "Voce e meu coracao fora do peito!" },
+                { emoji: "\u2600\uFE0F", texto: "Voce ilumina minha existencia!" },
+                { emoji: "\uD83C\uDF80", texto: "Voce e um presente de Deus!" },
+                { emoji: "\uD83D\uDC9D", texto: "Eu te escolheria em qualquer vida!" },
+                { emoji: "\uD83E\uDD8B", texto: "Voce e meu motivo favorito para sorrir!" },
+                { emoji: "\uD83C\uDF08", texto: "Voce transforma dias comuns em especiais!" },
+                { emoji: "\uD83C\uDFB5", texto: "Voce e a melodia do meu coracao!" },
+                { emoji: "\uD83C\uDF40", texto: "Voce e a melhor coisa que me aconteceu!" },
+                { emoji: "\uD83D\uDCAB", texto: "Voce faz tudo valer a pena!" },
+                { emoji: "\uD83E\uDD0D", texto: "Seu amor e meu abrigo favorito!" },
+                { emoji: "\uD83C\uDF3B", texto: "Voce faz minha vida florescer!" },
+                { emoji: "\uD83C\uDF86", texto: "Voce e meu espetaculo favorito!" },
+                { emoji: "\uD83E\uDD79", texto: "Voce e mais do que sonhei encontrar!" },
+                { emoji: "\uD83D\uDC8D", texto: "Quero amar voce para sempre!" },
+            ];
+
+            let index = 0;
+
+            btn.addEventListener('click', () => {
+                const msg = mensagens[index % mensagens.length];
+
+                const p = document.createElement("div");
+                p.classList.add("mensagem");
+                p.innerHTML = '<span class="msg-emoji">' + msg.emoji + '</span><span class="msg-texto">' + msg.texto + '</span>';
+                respostaDiv.prepend(p);
+
+                setTimeout(() => p.classList.add("visivel"), 10);
+
+                index++;
+                contador.textContent = index + (index === 1 ? " mensagem enviada" : " mensagens enviadas");
+
+                // Mostra o header do feed e esconde o placeholder
+                feedHeader.style.display = "flex";
+                feedVazio.style.display = "none";
+
+                btn.classList.add("pulsou");
+                setTimeout(() => btn.classList.remove("pulsou"), 300);
+            });
+
+            // Botao limpar mensagens (nao zera o contador)
+            btnLimpar.addEventListener('click', () => {
+                const msgs = respostaDiv.querySelectorAll(".mensagem");
+                msgs.forEach(m => {
+                    m.classList.remove("visivel");
+                    m.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+                    m.style.opacity = "0";
+                    m.style.transform = "translateY(-8px) scale(0.95)";
+                    setTimeout(() => m.remove(), 320);
+                });
+                setTimeout(() => {
+                    feedHeader.style.display = "none";
+                    feedVazio.style.display = "block";
+                }, 350);
+            });
+        });
+    </script>
+
+</body>
+</html>
